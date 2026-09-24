@@ -71,9 +71,9 @@ public class UserService implements UserDetailsService {
         }
     }
 
-    @Cacheable(value = "users",key = "#email")
+    @Cacheable(value = "users",key = "#email",
+        unless = "#result == null")
     public User getUserByEmail(String email) {
-        System.out.println("######## METHOD EXECUTED ########");
         return  userRepository.findByEmail(email).
                 orElseThrow(() -> new BusinessException("User not found","4001"));
     }
