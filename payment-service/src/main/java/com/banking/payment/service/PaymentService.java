@@ -137,9 +137,33 @@ public class PaymentService {
 
     }
 
+    @SuppressWarnings("unchecked")
     private Map<String, Object> extractWebData(HashMap<String, Object> webhookRequest) {
-        Map<String,Object>   entity = (Map<String, Object>) webhookRequest.get("payload");
-        Map<String,Object> paymentWrapper = (Map<String, Object>) entity.get("payment");
-        return (Map<String, Object>) paymentWrapper.get("entity");
+        Object payload = webhookRequest.get("payload");
+        if (!(payload instanceof Map<?, ?> payloadMap)) {
+            throw new IllegalArgumentException("Invalid webhook payload: missing payload object");
+        }
+
+        Object paymentWrapper = payloadMap.get("payment");
+        if (!(paymentWrapper instanceof Map<?, ?> paymentMap)) {
+            throw new IllegalArgumentException("Invalid webhook payload: missing payment object");
+        }
+
+        Object paymentEntity = paymentMap.get("entity");
+        if (!(paymentEntity instanceof Map<?, ?> entityMap)) {
+            throw new IllegalArgumentException("Invalid webhook payload: missing payment entity object");
+        }
+
+        return toStringKeyedMap(entityMap);
+    }
+
+    private Map<String, Object> toStringKeyedMap(Map<?, ?> sourceMap) {
+        Map<String, Object> result = new HashMap<>();
+        for (Map.Entry<?, ?> entry : sourceMap.entrySet()) {
+            if (entry.getKey() != null) {
+                result.put(String.valueOf(entry.getKey()), entry.getValue());
+            }
+        }
+        return result;
     }
 }

@@ -1,0 +1,85 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "1. DISCOVERY-SERVICE",
+      "request": "launch",
+      "mainClass": "com.example.discovery.DiscoveryServiceApplication",
+      "projectName": "discovery-service",
+      "env": {
+        "SPRING_PROFILES_ACTIVE": "local",
+        "SERVER_PORT": "8761"
+      }
+    },
+    {
+      "type": "java",
+      "name": "2. auth-service",
+      "request": "launch",
+      "mainClass": "com.example.auth.AuthServiceApplication",
+      "projectName": "auth-service",
+      "env": {
+        "SPRING_PROFILES_ACTIVE": "local",
+        "SERVER_PORT": "8081"
+      }
+    },
+    {
+      "type": "java",
+      "name": "3. customer-service",
+      "request": "launch",
+      "mainClass": "com.example.customer.CustomerServiceApplication",
+      "projectName": "customer-service",
+      "env": {
+        "SPRING_PROFILES_ACTIVE": "local",
+        "SERVER_PORT": "8082"
+      }
+    },
+    {
+      "type": "java",
+      "name": "4. transaction-service",
+      "request": "launch",
+      "mainClass": "com.example.transaction.TransactionServiceApplication",
+      "projectName": "transaction-service",
+      "env": {
+        "SPRING_PROFILES_ACTIVE": "local",
+        "SERVER_PORT": "8083"
+      }
+    },
+    {
+      "type": "java",
+      "name": "5. payment-service",
+      "request": "launch",
+      "mainClass": "com.example.payment.PaymentServiceApplication",
+      "projectName": "payment-service",
+      "env": {
+        "SPRING_PROFILES_ACTIVE": "local",
+        "SERVER_PORT": "8084"
+      }
+    },
+    {
+      "type": "java",
+      "name": "6. api-gateway",
+      "request": "launch",
+      "mainClass": "com.example.gateway.ApiGatewayApplication",
+      "projectName": "api-gateway",
+      "env": {
+        "SPRING_PROFILES_ACTIVE": "local",
+        "SERVER_PORT": "8080"
+      }
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Run All Microservices",
+      "configurations": [
+        "1. DISCOVERY-SERVICE",
+        "2. auth-service",
+        "3. customer-service",
+        "4. transaction-service",
+        "5. payment-service",
+        "6. api-gateway"
+      ],
+      "stopAll": true
+    }
+  ]
+}

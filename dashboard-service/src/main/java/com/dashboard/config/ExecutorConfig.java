@@ -1,7 +1,10 @@
 package com.dashboard.config;
 
+import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -19,5 +22,6 @@ public class ExecutorConfig {
                 new ArrayBlockingQueue<>(100),
                 new ThreadPoolExecutor.CallerRunsPolicy()
         );
+    return executor;
   }
 }
