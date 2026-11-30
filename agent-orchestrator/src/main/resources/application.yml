@@ -1,0 +1,42 @@
+
+server:
+  port: 8085
+
+spring:
+  application:
+    name: agent-orchestrator
+
+  ai:
+    openai:
+      api-key:  ${OPENAI_API_KEY}
+      chat:
+        options:
+          model: ${OPENAI_MODEL:gpt-4.1-mini}
+          temperature: 0.2
+        memory:
+        repository:
+          redis:
+            host: localhost
+            port: 6379
+            initialize-schema: true
+            time-to-live: 24h
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.banking.agent: DEBUG
+    org.springframework.ai: INFO
+
+app:
+  agent:
+    max-iterations: 5
+    timeout-seconds: 30

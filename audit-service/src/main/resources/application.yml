@@ -5,10 +5,10 @@ spring:
   application:
     name: customer-service
   datasource:
-    url: jdbc:postgresql://localhost:5432/audit_db
-    username: postgres
-    password: postgres
-    driver-class-name: org.postgresql.Driver
+    url: jjdbc:mysql://localhost:3306/audit_db
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
   jpa:
     hibernate:
       ddl-auto: update
